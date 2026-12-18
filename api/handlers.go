@@ -6,7 +6,7 @@ import (
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/madnikulin50/lowcode/agents/invest/agent"
+	"github.com/madnikulin50/pnp-invest/agent"
 )
 
 type Handler struct {

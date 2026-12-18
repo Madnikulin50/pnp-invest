@@ -11,9 +11,9 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
-	"github.com/madnikulin50/lowcode/agents/invest/agent"
-	"github.com/madnikulin50/lowcode/agents/invest/api"
-	"github.com/madnikulin50/lowcode/agents/sdk"
+	"github.com/madnikulin50/pnp-invest/agent"
+	"github.com/madnikulin50/pnp-invest/api"
+	"github.com/madnikulin50/pnp-agent-sdk"
 )
 
 func main() {

@@ -3,7 +3,7 @@ package agent
 import (
 	"time"
 
-	calcevm "github.com/madnikulin50/lowcode/agents/services/calc-evm"
+	calcevm "github.com/madnikulin50/pnp-calc-evm"
 )
 
 func RecalcEVM(bac, percentComplete, actualCost float64, start, end, now time.Time) EVMResult {

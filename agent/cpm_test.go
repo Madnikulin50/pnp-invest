@@ -3,7 +3,7 @@ package agent_test
 import (
 	"testing"
 
-	"github.com/madnikulin50/lowcode/agents/invest/agent"
+	"github.com/madnikulin50/pnp-invest/agent"
 )
 
 func TestComputeCriticalPath_Linear(t *testing.T) {

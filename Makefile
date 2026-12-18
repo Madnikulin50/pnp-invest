@@ -1,7 +1,7 @@
 AGENT := invest
 BIN   := invest-engine
 
-include ../Makefile.inc
+include Makefile.inc
 
 .PHONY: apply
 

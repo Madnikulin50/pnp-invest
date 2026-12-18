@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/madnikulin50/lowcode/agents/invest/agent"
+	"github.com/madnikulin50/pnp-invest/agent"
 )
 
 func TestDocumentRefPrefersDocumentID(t *testing.T) {
