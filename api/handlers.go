@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
+	sdk "github.com/madnikulin50/pnp-agent-sdk"
 	"github.com/madnikulin50/pnp-invest/agent"
 )
 
@@ -18,17 +19,19 @@ func New(eng *agent.Engine) *Handler {
 }
 
 func (h *Handler) Mount(r chi.Router) {
+	leaseMW := sdk.RequireLicenseLease(sdk.LeaseOptionsFromEnv("invest"), "invest")
 	r.Get("/health", h.health)
-	r.Post("/recalculate-evm", h.recalculate)
-	r.Post("/critical-path", h.criticalPath)
-	r.Post("/alerts", h.alerts)
-	r.Post("/submit-approval", h.submitApproval)
-	r.Post("/decide-approval", h.decideApproval)
-	r.Post("/escalate-approval", h.escalateApproval)
-	r.Post("/simulate-rfc", h.simulateRFC)
-	r.Post("/approve-rfc", h.approveRFC)
-	r.Post("/reject-rfc", h.rejectRFC)
-	r.Post("/clone-wbs", h.cloneWBS)
+	r.With(leaseMW).Post("/recalculate-evm", h.recalculate)
+	r.With(leaseMW).Post("/critical-path", h.criticalPath)
+	r.With(leaseMW).Post("/alerts", h.alerts)
+	r.With(leaseMW).Post("/submit-approval", h.submitApproval)
+	r.With(leaseMW).Post("/decide-approval", h.decideApproval)
+	r.With(leaseMW).Post("/escalate-approval", h.escalateApproval)
+	r.With(leaseMW).Post("/simulate-rfc", h.simulateRFC)
+	r.With(leaseMW).Post("/approve-rfc", h.approveRFC)
+	r.With(leaseMW).Post("/reject-rfc", h.rejectRFC)
+	r.With(leaseMW).Post("/clone-wbs", h.cloneWBS)
+	sdk.MountLicenseLeaseProbe(r, "/license-lease/verify", sdk.LeaseOptionsFromEnv("invest"), "invest")
 }
 
 func (h *Handler) health(w http.ResponseWriter, _ *http.Request) {
