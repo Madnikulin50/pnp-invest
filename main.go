@@ -24,6 +24,10 @@ func main() {
 	alertsEvery := flag.Duration("alerts-every", 5*time.Minute, "Run threshold alerts and EVM on this interval (0 to disable)")
 	flag.Parse()
 
+	if err := sdk.ValidateLicenseLeaseEnv(sdk.LeaseOptionsFromEnv("invest")); err != nil {
+		log.Fatalf("license lease configuration: %v", err)
+	}
+
 	if *token == "" {
 		*token = sdk.SelfToken(*cortezaAPI)
 	}
